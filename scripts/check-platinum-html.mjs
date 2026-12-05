@@ -18,7 +18,7 @@ scripts.forEach((match, index) => {
   try {
     new Script(match[2], { filename: `Platinum Era.html:inline-script-${index + 1}` });
   } catch (error) {
-    errors.push(`Inline script ${index + 1}: ${error.message}`);
+    errors.push(`Inline script ${index + 1}: ${error.stack || error.message}`);
   }
 });
 
