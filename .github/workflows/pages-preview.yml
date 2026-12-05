@@ -34,9 +34,11 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Validate standalone Platinum Era game
+        run: npm run check:game
       - name: Build web preview
         run: npm run build
-      - name: Publish Platinum Era as the live game
+      - name: Publish the canonical Platinum Era game
         run: cp "Platinum Era.html" dist/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
